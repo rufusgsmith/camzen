@@ -77,6 +77,7 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
   const [walker, setWalker] = useState<DemoWalkerState | null>(null);
   const [routeReveal, setRouteReveal] = useState<number>(1);
   const [highlightSpot, setHighlightSpot] = useState<DemoHighlightSpot | null>(null);
+  const [avoidedList, setAvoidedList] = useState<DangerCallout[] | null>(null);
   const [tapEvent, setTapEvent] = useState<DemoTapEvent | null>(null);
   const [redVignette, setRedVignette] = useState(false);
   const [pulseFollowed, setPulseFollowed] = useState(false);
@@ -110,6 +111,7 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
     setWalker(null);
     setRouteReveal(1);
     setHighlightSpot(null);
+    setAvoidedList(null);
     setRedVignette(false);
     setPulseFollowed(false);
     setWalkReassurance(null);
@@ -305,7 +307,9 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
         setHighlightHeadline(false);
         a.setLayers({ ...BASE_DEMO_LAYERS, phoneSnatches: true, steps: true });
       });
-      // Cycle cleanly through up to 3 avoided hazard spots
+      // One list card of everything avoided, shown for a few seconds while the camera visits each spot
+      if (t >= 400 && scene4Callouts.length > 0) once("s4-list", () => setAvoidedList(scene4Callouts));
+      if (t >= 5400) once("s4-list-hide", () => setAvoidedList(null));
       const count = scene4Callouts.length;
       if (t >= 400 && count > 0) {
         const slotMs = (scene.durationMs - 600) / count;
@@ -334,6 +338,7 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
       once("s5-init", () => {
         a.setLayers(BASE_DEMO_LAYERS);
         setHighlightSpot(null);
+        setAvoidedList(null);
         setHighlightHeadline(false);
         setSheetMode("collapsed");
         a.setGuidance(null);
@@ -455,6 +460,7 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
     walker,
     routeReveal,
     highlightSpot,
+    avoidedList,
     tapEvent,
     redVignette,
     pulseFollowed,

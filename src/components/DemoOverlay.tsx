@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import type {
   DemoArrivalHaven,
-  DemoHighlightSpot,
   DemoTapEvent,
   DemoWalkReassurance,
 } from "@/lib/demoConfig";
@@ -19,15 +18,15 @@ import type { DangerCallout } from "@/types/safestride";
 
 function simpleHazardCopy(kind: DangerCallout["kind"]): { title: string; subtitle: string } {
   if (kind === "snatch") {
-    return { title: "High-risk hotspot", subtitle: "Avoided on your route" };
+    return { title: "High-risk hotspot", subtitle: "Your route goes around it" };
   }
   if (kind === "dark") {
     return { title: "Dark stretch", subtitle: "Your route stays well lit" };
   }
   if (kind === "steps") {
-    return { title: "Steps on the fast route", subtitle: "Avoided on your route" };
+    return { title: "Steps on the fast route", subtitle: "Your route has no steps" };
   }
-  return { title: "Avoided area", subtitle: "Skipped on your route" };
+  return { title: "Avoided area", subtitle: "Your route goes around it" };
 }
 
 interface DemoOverlayProps {
@@ -39,7 +38,7 @@ interface DemoOverlayProps {
   caption: string;
   tapEvent: DemoTapEvent | null;
   redVignette: boolean;
-  highlightSpot: DemoHighlightSpot | null;
+  avoidedList: DangerCallout[] | null;
   walkReassurance: DemoWalkReassurance | null;
   arrivalHaven: DemoArrivalHaven | null;
   onTogglePause: () => void;
@@ -117,7 +116,7 @@ export function DemoOverlay({
   caption,
   tapEvent,
   redVignette,
-  highlightSpot,
+  avoidedList,
   walkReassurance,
   arrivalHaven,
   onTogglePause,
@@ -187,29 +186,32 @@ export function DemoOverlay({
         )}
       </AnimatePresence>
 
-      {/* Floating hazard badge (plain, no road names or raw stats) */}
+      {/* Everything the route avoided, as one list on the left */}
       <AnimatePresence>
-        {highlightSpot && (() => {
-          const copy = simpleHazardCopy(highlightSpot.callout.kind);
-          return (
-            <motion.div
-              key={highlightSpot.callout.id}
-              initial={{ opacity: 0, y: -10, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.96 }}
-              transition={{ duration: 0.28 }}
-              className="surface-elevated pointer-events-none fixed left-1/2 top-36 z-[60] w-[calc(100%-24px)] max-w-xs -translate-x-1/2 rounded-2xl border-risk/45 px-3.5 py-2.5"
-            >
-              <div className="flex items-center gap-2.5">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-risk" />
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-ocean">{copy.title}</div>
-                  <div className="text-[11px] text-muted-foreground">{copy.subtitle}</div>
-                </div>
-              </div>
-            </motion.div>
-          );
-        })()}
+        {avoidedList && (
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -12 }}
+            transition={{ duration: 0.3 }}
+            className="surface-elevated pointer-events-none fixed left-3 top-36 z-[60] w-[calc(100%-24px)] max-w-[17rem] rounded-2xl border-risk/45 px-3.5 py-3 sm:left-5"
+          >
+            <div className="mb-2 text-xs font-bold text-ocean">Avoided on your route</div>
+            <ul className="space-y-2">
+              {[...new Map(avoidedList.map((c) => [c.kind, simpleHazardCopy(c.kind)])).entries()].map(
+                ([kind, copy]) => (
+                  <li key={kind} className="flex items-center gap-2.5">
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-risk" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-ocean">{copy.title}</div>
+                      <div className="text-[11px] text-muted-foreground">{copy.subtitle}</div>
+                    </div>
+                  </li>
+                ),
+              )}
+            </ul>
+          </motion.div>
+        )}
       </AnimatePresence>
 
       {/* Live walking reassurance pill (no road names) */}

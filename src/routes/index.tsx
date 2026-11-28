@@ -662,7 +662,7 @@ function SafeStrideApp() {
         caption={demo.caption}
         tapEvent={demo.tapEvent}
         redVignette={demo.redVignette}
-        highlightSpot={demo.highlightSpot}
+        avoidedList={demo.avoidedList}
         walkReassurance={demo.walkReassurance}
         arrivalHaven={demo.arrivalHaven}
         onTogglePause={demo.togglePause}

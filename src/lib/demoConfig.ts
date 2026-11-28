@@ -24,7 +24,7 @@ export const DEMO_SCENES: DemoSceneConfig[] = [
     id: "set-scene",
     label: "After dark",
     durationMs: 4500,
-    caption: "After dark, most Safe Havens close.",
+    caption: "Walking home after dark? CamZen finds the safest way.",
   },
   {
     id: "pick-journey",
