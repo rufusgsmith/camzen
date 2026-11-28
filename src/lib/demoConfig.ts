@@ -82,7 +82,6 @@ export interface DemoWalkReassurance {
 
 export interface DemoArrivalHaven {
   id?: string;
-  name: string;
   openUntil: string;
 }
 

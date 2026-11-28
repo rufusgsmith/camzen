@@ -3,11 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
   Clock,
-  Compass,
   FastForward,
   Pause,
   Play,
-  RotateCcw,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -44,16 +42,41 @@ interface DemoOverlayProps {
   highlightSpot: DemoHighlightSpot | null;
   walkReassurance: DemoWalkReassurance | null;
   arrivalHaven: DemoArrivalHaven | null;
-  showOutro: boolean;
-  outroStats: {
-    minutesAdded: number;
-    incidentDropPct: number;
-    openHavensCount: number;
-  };
   onTogglePause: () => void;
   onNextScene: () => void;
-  onReplay: () => void;
   onExit: () => void;
+}
+
+const TYPE_MS_PER_CHAR = 32;
+
+// Reveals text letter by letter with no cursor; the untyped rest stays invisible so the box never resizes
+function TypedText({ text }: { text: string }) {
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(text.length);
+      return;
+    }
+    setShown(0);
+    const id = window.setInterval(() => {
+      setShown((n) => {
+        if (n >= text.length) window.clearInterval(id);
+        return Math.min(text.length, n + 1);
+      });
+    }, TYPE_MS_PER_CHAR);
+    return () => window.clearInterval(id);
+  }, [text]);
+
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.slice(0, shown)}
+        <span className="invisible">{text.slice(shown)}</span>
+      </span>
+    </>
+  );
 }
 
 function TapRipple({ tapEvent }: { tapEvent: DemoTapEvent | null }) {
@@ -97,11 +120,8 @@ export function DemoOverlay({
   highlightSpot,
   walkReassurance,
   arrivalHaven,
-  showOutro,
-  outroStats,
   onTogglePause,
   onNextScene,
-  onReplay,
   onExit,
 }: DemoOverlayProps) {
   if (!active) return null;
@@ -221,13 +241,10 @@ export function DemoOverlay({
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             className="surface-elevated pointer-events-none fixed left-1/2 top-1/2 z-[62] w-[calc(100%-24px)] max-w-xs -translate-x-1/2 -translate-y-1/2 rounded-2xl border-safe/50 p-4"
           >
-            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-safe uppercase">
-              <ShieldCheck className="h-4 w-4" />
-              <span>Safe Haven reached</span>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-safe" />
+              <h3 className="font-display text-base font-bold text-ocean">Arrived at the Haven</h3>
             </div>
-            <h3 className="font-display mt-1.5 text-base font-bold text-ocean">
-              {arrivalHaven.name}
-            </h3>
             <div className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-safe">
               <Clock className="h-3.5 w-3.5 shrink-0" />
               <span>{arrivalHaven.openUntil}</span>
@@ -236,89 +253,19 @@ export function DemoOverlay({
         )}
       </AnimatePresence>
 
-      {/* Outro End Card */}
-      <AnimatePresence>
-        {showOutro && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[65] flex items-center justify-center bg-ocean/30 p-4 backdrop-blur-xs"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 18, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.96 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="surface-elevated w-full max-w-md rounded-3xl border-safe/40 p-6 text-center"
-            >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-safe">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
-              <h2 className="font-display mt-3 text-2xl font-bold text-ocean sm:text-3xl">
-                CamZen
-              </h2>
-              <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">
-                The fastest route isn&apos;t always the safest.
-              </p>
-
-              <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-mint/60 p-3">
-                <div>
-                  <div className="font-mono text-lg font-bold text-safe">
-                    +{outroStats.minutesAdded}m
-                  </div>
-                  <div className="text-[11px] text-muted-foreground">Added walk</div>
-                </div>
-                <div>
-                  <div className="font-mono text-lg font-bold text-safe">
-                    {outroStats.incidentDropPct}%
-                  </div>
-                  <div className="text-[11px] text-muted-foreground">Fewer incidents</div>
-                </div>
-                <div>
-                  <div className="font-mono text-lg font-bold text-safe">
-                    {outroStats.openHavensCount}
-                  </div>
-                  <div className="text-[11px] text-muted-foreground">Open havens</div>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={onReplay}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-safe/45 bg-mint px-4 py-3 text-sm font-bold text-safe transition-colors hover:bg-mint/80"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                  Replay demo
-                </button>
-                <button
-                  type="button"
-                  onClick={onExit}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-safe px-4 py-3 text-sm font-bold text-safe-foreground transition-colors hover:bg-safe/90"
-                >
-                  <Compass className="h-4 w-4" />
-                  Explore the app
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Bottom-centre caption bar */}
+      {/* Speaker caption, above the walker at screen centre */}
       <AnimatePresence mode="wait">
-        {caption && !showOutro && (
+        {caption && (
           <motion.div
             key={caption}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.35 }}
-            className="surface-elevated pointer-events-none fixed inset-x-3 bottom-4 z-[68] mx-auto max-w-lg rounded-2xl px-5 py-3 text-center sm:bottom-6"
+            className="pointer-events-none fixed inset-x-3 top-[30%] z-[68] mx-auto max-w-lg rounded-2xl bg-black/80 px-5 py-3 text-center shadow-xl backdrop-blur-sm"
           >
-            <p className="font-display text-sm font-semibold leading-snug text-ocean sm:text-lg">
-              {caption}
+            <p className="font-display text-base font-semibold leading-snug text-white sm:text-xl">
+              <TypedText text={caption} />
             </p>
           </motion.div>
         )}

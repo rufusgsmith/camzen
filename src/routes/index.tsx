@@ -415,24 +415,6 @@ function SafeStrideApp() {
     setBlockStreetMode,
   });
 
-  const outroStats = useMemo(() => {
-    const fast = fastestAnalysis;
-    const safe = safestAnalysis;
-    const minutesAdded = fast && safe ? Math.max(0, safe.durationMin - fast.durationMin) : 0;
-    const incidentDropPct =
-      fast && safe && fast.crimeIncidents > 0
-        ? Math.max(
-            0,
-            Math.round(((fast.crimeIncidents - safe.crimeIncidents) / fast.crimeIncidents) * 100),
-          )
-        : 0;
-    return {
-      minutesAdded,
-      incidentDropPct,
-      openHavensCount: safe?.openHavensNearby ?? openHavensCount,
-    };
-  }, [fastestAnalysis, safestAnalysis, openHavensCount]);
-
   return (
     <main className="relative h-dvh w-screen overflow-hidden bg-background text-foreground">
       {ready && datasets && spatial && fastestAnalysis && safestAnalysis ? (
@@ -682,11 +664,8 @@ function SafeStrideApp() {
         highlightSpot={demo.highlightSpot}
         walkReassurance={demo.walkReassurance}
         arrivalHaven={demo.arrivalHaven}
-        showOutro={demo.showOutro}
-        outroStats={outroStats}
         onTogglePause={demo.togglePause}
         onNextScene={demo.nextScene}
-        onReplay={demo.replay}
         onExit={demo.exit}
       />
     </main>

@@ -12,11 +12,13 @@ import type {
 import { bearingDeg, distM, pointAlongLine } from "@/lib/geo";
 import { getOpenUntilLabel, sliderMinutesToDate } from "@/lib/openingHours";
 import { computeFollowedForwardReroute } from "@/lib/routeScoring";
+import demoHavenRoute from "@/data/demoHavenRoute.json";
 import type {
   ActiveGuidance,
   CamdenDatasets,
   DangerCallout,
   Journey,
+  LngLat,
   LayerVisibility,
   ProfilePrefs,
   RouteAnalysis,
@@ -214,7 +216,7 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
             setSceneIndex((idx) => idx + 1);
             return 0;
           }
-          // Stay on outro card once finished
+          // Hold the final zoomed-out frame once finished
           return scene.durationMs;
         }
         return next;
@@ -371,13 +373,22 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
           setRedVignette(true);
           setTimeout(() => setRedVignette(false), 950);
           if (a.datasets && a.spatial) {
-            const g = computeFollowedForwardReroute(
+            const computed = computeFollowedForwardReroute(
               origin,
               travelBrg,
               a.datasets,
               a.spatial,
               sliderMinutesToDate(300),
             );
+            // Walk the cached street route (scripts/cacheDemoHavenRoute.ts) instead of the straight-ish light-hop path
+            const g =
+              computed.targetId === demoHavenRoute.havenId
+                ? {
+                    ...computed,
+                    coordinates: demoHavenRoute.coordinates as LngLat[],
+                    distanceM: demoHavenRoute.distanceM,
+                  }
+                : computed;
             followedGuidanceRef.current = g;
             a.setGuidance(g);
             if (g.targetId) setTargetHavenId(g.targetId);
@@ -402,7 +413,6 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
         once("s6-arrive", () => {
           setArrivalHaven({
             ...(g.targetId ? { id: g.targetId } : {}),
-            name: g.targetName,
             openUntil: getOpenUntilLabel(g.openingHours, sliderMinutesToDate(300)),
           });
         });
@@ -453,7 +463,6 @@ export function useDemoPlayer(args: UseDemoPlayerArgs) {
     sheetMode,
     highlightHeadline,
     targetHavenId,
-    showOutro: active && currentScene?.id === "outro",
     start,
     replay: start,
     exit,
