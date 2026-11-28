@@ -41,7 +41,7 @@ const CamdenMap = lazy(() => import("@/components/CamdenMap"));
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CamZen — Night-Time Safe Walking in Camden" },
+      { title: "CamZen" },
       {
         name: "description",
         content:

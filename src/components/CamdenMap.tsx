@@ -138,9 +138,12 @@ export default function CamdenMap({
         [-0.09, 51.585],
       ],
       pitch: 55,
-      bearing: -14,
+      // North-up and no user rotation, so drags line up with the Camden maxBounds box
+      bearing: 0,
+      dragRotate: false,
       attributionControl: false,
     });
+    map.touchZoomRotate.disableRotation();
 
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
     mapRef.current = map;
@@ -756,7 +759,7 @@ export default function CamdenMap({
     map.fitBounds(bounds, {
       padding: { top: 140, bottom: 260, left: 48, right: 48 },
       pitch: 55,
-      bearing: -14,
+      bearing: 0,
       duration: 1300,
       maxZoom: 15.2,
     });
