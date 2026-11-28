@@ -132,10 +132,10 @@ export default function CamdenMap({
       style: themeRef.current === "dark" ? DARK_STYLE : LIGHT_STYLE,
       center: [-0.138, 51.533],
       zoom: 13.8,
-      // Camden's data extent (-0.213..-0.105, 51.513..51.572) plus a small margin; users can't pan or zoom out past it
+      // Camden's data extent (-0.213..-0.105, 51.513..51.572) plus a margin (wider on the east so Camden sits mid-screen); users can't pan or zoom out past it
       maxBounds: [
         [-0.23, 51.5],
-        [-0.09, 51.585],
+        [-0.07, 51.585],
       ],
       pitch: 55,
       // North-up and no user rotation, so drags line up with the Camden maxBounds box
