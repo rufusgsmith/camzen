@@ -1,4 +1,16 @@
+<div align="center">
+
 # CamZen
+
+Safer night walks around Camden, London
+
+![TanStack Start](https://img.shields.io/badge/TanStack_Start-React-FF4154?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-396CB2?logo=maplibre&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Built with Lovable](https://img.shields.io/badge/Built_with-Lovable-FF5C8A)
+
+</div>
 
 CamZen is a walking map for Camden at night. For each journey it shows the fastest route next to a safer alternative, then scores every 50 m of both using street lighting, reported crime, nearby Safe Havens that are still open, and road noise.
 
