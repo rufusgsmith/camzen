@@ -98,6 +98,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      // Start the map data and basemap downloads with the HTML instead of after JS boots (see DataProvider)
+      ...[
+        "street-lights",
+        "crime-hotspots",
+        "bike-theft-hotspots",
+        "road-noise",
+        "steps",
+        "safe-havens",
+        "police-stations",
+      ].map((name) => ({
+        rel: "preload",
+        href: `/data/${name}.geojson`,
+        as: "fetch",
+        crossOrigin: "anonymous" as const,
+      })),
+      { rel: "preconnect", href: "https://basemaps.cartocdn.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://tiles.basemaps.cartocdn.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

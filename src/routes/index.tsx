@@ -97,6 +97,10 @@ const DEFAULT_COMMUNITY_FILTERS: CommunityFilters = {
 
 function SafeStrideApp() {
   const { datasets, spatial, ready, error } = useCamdenData();
+  // Fetch the map chunk alongside the data rather than waiting for the data to finish first
+  useEffect(() => {
+    void import("@/components/CamdenMap");
+  }, []);
   const [journeyId, setJourneyId] = useState(DEMO_JOURNEYS[0]!.id);
   // Default to "Leave now"; users can optionally pick a planned departure time in the route bar
   const [timeMode, setTimeMode] = useState<"now" | "custom">("now");
