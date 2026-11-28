@@ -221,16 +221,22 @@ export function TopBar({
             onClick={() => setTimingOpen((v) => !v)}
             aria-expanded={timingOpen}
             aria-label="Choose departure timing"
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`flex w-[9rem] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
               timeMode === "custom"
                 ? "bg-urban text-urban-foreground shadow-sm"
                 : "surface-card text-ocean hover:border-urban hover:text-urban"
             }`}
           >
             <Clock className="h-3.5 w-3.5 shrink-0" />
-            {/* Fixed width + tabular digits so the chips beside it don't shift as the time ticks */}
-            <span className="min-w-[4.5rem] text-left tabular-nums">
-              {timeMode === "now" ? "Leave now" : `Depart ${formatTime24(selectedDate)}`}
+            {/* Fixed button width + monospace time so nothing in this row moves as the time ticks */}
+            <span className="min-w-0 flex-1 truncate text-left">
+              {timeMode === "now" ? (
+                "Leave now"
+              ) : (
+                <>
+                  Depart <span className="font-mono">{formatTime24(selectedDate)}</span>
+                </>
+              )}
             </span>
             <ChevronDown className="h-3 w-3 shrink-0 opacity-80" />
           </button>
@@ -341,7 +347,7 @@ export function TopBar({
                 type="button"
               data-demo-target={`journey-${j.id}`}
                 onClick={() => onSelectJourney(j.id)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                   active
                     ? "bg-safe text-safe-foreground shadow-sm"
                     : "surface-card text-ocean hover:border-urban hover:text-urban"
