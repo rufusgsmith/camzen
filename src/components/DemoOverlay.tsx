@@ -262,7 +262,7 @@ export function DemoOverlay({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.35 }}
-            className="pointer-events-none fixed inset-x-3 top-[30%] z-[68] mx-auto max-w-lg rounded-2xl bg-black/80 px-5 py-3 text-center shadow-xl backdrop-blur-sm"
+            className="pointer-events-none fixed inset-x-3 top-[30%] z-[68] mx-auto max-w-lg rounded-2xl bg-[#123B60]/90 px-5 py-3 text-center shadow-xl backdrop-blur-sm"
           >
             <p className="font-display text-base font-semibold leading-snug text-white sm:text-xl">
               <TypedText text={caption} />
