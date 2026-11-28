@@ -1,0 +1,107 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "kentish-town",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14201,
+          51.5497
+        ]
+      },
+      "properties": {
+        "id": "kentish-town",
+        "name": "Kentish Town Police Station",
+        "address": "12A Holmes Road, London NW5 3AE, UK",
+        "latitude": 51.5497,
+        "longitude": -0.14201,
+        "borough": "Camden",
+        "borough_code": "E09000007",
+        "type": "police_station",
+        "public_access_status": "confirmed_public_counter",
+        "opening_hours": "Mo-Fr 10:00-22:00; Sa-Su 09:00-19:00",
+        "wheelchair_access": "unknown",
+        "safe_haven": false,
+        "coordinate_source": "https://mapcarta.com/W1306564033",
+        "coordinate_accuracy": "approximate mapped building location, not entrance",
+        "sources": [
+          "https://locator.biz/uk/london/police-department/camden/",
+          "https://www.met.police.uk/area/your-area/met/camden/",
+          "https://www.camden.gov.uk/documents/d/guest/camden-infrastructure-delivery-plan-october-2025",
+          "https://www.metengage.co.uk/Alerts/A/403637/%7BMESSAGE-SETTINGS%7D"
+        ],
+        "reviewed_at": "2026-11-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "holborn",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1175,
+          51.52078
+        ]
+      },
+      "properties": {
+        "id": "holborn",
+        "name": "Holborn Police Station",
+        "address": "10 Lambs Conduit Street, London WC1N 3NR, UK",
+        "latitude": 51.52078,
+        "longitude": -0.1175,
+        "borough": "Camden",
+        "borough_code": "E09000007",
+        "type": "police_station",
+        "public_access_status": "unconfirmed",
+        "opening_hours": null,
+        "wheelchair_access": "unknown",
+        "safe_haven": false,
+        "coordinate_source": "https://mapcarta.com/W81411003",
+        "coordinate_accuracy": "approximate mapped building location, not entrance",
+        "sources": [
+          "https://locator.biz/uk/london/police-department/camden/",
+          "https://www.met.police.uk/area/your-area/met/camden/",
+          "https://www.camden.gov.uk/documents/d/guest/camden-infrastructure-delivery-plan-october-2025",
+          "https://www.metengage.co.uk/Alerts/A/403637/%7BMESSAGE-SETTINGS%7D"
+        ],
+        "reviewed_at": "2026-11-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-hampstead",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.19622,
+          51.55367
+        ]
+      },
+      "properties": {
+        "id": "west-hampstead",
+        "name": "West Hampstead Police Station",
+        "address": "21 Fortune Green Road, London NW6 1DX, UK",
+        "latitude": 51.55367,
+        "longitude": -0.19622,
+        "borough": "Camden",
+        "borough_code": "E09000007",
+        "type": "police_station",
+        "public_access_status": "no_confirmed_public_counter",
+        "opening_hours": null,
+        "wheelchair_access": "unknown",
+        "safe_haven": false,
+        "coordinate_source": "https://mapcarta.com/W77251083",
+        "coordinate_accuracy": "approximate mapped building location, not entrance",
+        "sources": [
+          "https://locator.biz/uk/london/police-department/camden/",
+          "https://www.met.police.uk/area/your-area/met/camden/",
+          "https://www.camden.gov.uk/documents/d/guest/camden-infrastructure-delivery-plan-october-2025",
+          "https://www.metengage.co.uk/Alerts/A/403637/%7BMESSAGE-SETTINGS%7D"
+        ],
+        "reviewed_at": "2026-11-28"
+      }
+    }
+  ]
+}
