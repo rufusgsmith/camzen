@@ -1,0 +1,285 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-safe: var(--safe);
+  --color-safe-foreground: var(--safe-foreground);
+  --color-fresh: var(--fresh);
+  --color-fresh-foreground: var(--fresh-foreground);
+  --color-mint: var(--mint);
+  --color-mint-foreground: var(--mint-foreground);
+  --color-ocean: var(--ocean);
+  --color-ocean-foreground: var(--ocean-foreground);
+  --color-urban: var(--urban);
+  --color-urban-foreground: var(--urban-foreground);
+  --color-caution: var(--caution);
+  --color-caution-foreground: var(--caution-foreground);
+  --color-risk: var(--risk);
+  --color-risk-foreground: var(--risk-foreground);
+  --color-police: var(--police);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-border: var(--surface-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.875rem;
+  /* Light mode default — Ice white #F4F8FC, White #FFFFFF, Deep ocean blue #123B60 */
+  --background: oklch(0.977 0.008 242);
+  --foreground: oklch(0.24 0.052 248);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.052 248);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.052 248);
+  --primary: oklch(0.61 0.118 176); /* Emerald teal #159A80 */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.945 0.014 242);
+  --secondary-foreground: oklch(0.35 0.088 247); /* Deep ocean blue #123B60 */
+  --muted: oklch(0.94 0.012 242);
+  --muted-foreground: oklch(0.49 0.035 247);
+  --accent: oklch(0.95 0.032 166); /* Soft mint #DDF4EB */
+  --accent-foreground: oklch(0.28 0.068 247);
+  --destructive: oklch(0.56 0.21 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.88 0.016 244);
+  --input: oklch(0.88 0.016 244);
+  --ring: oklch(0.57 0.146 250 / 45%);
+  /* Brand & semantic tokens */
+  --ocean: oklch(0.35 0.088 247); /* Deep ocean blue #123B60 */
+  --ocean-foreground: oklch(1 0 0);
+  --urban: oklch(0.57 0.146 250); /* Urban blue #2878C8 */
+  --urban-foreground: oklch(1 0 0);
+  --safe: oklch(0.61 0.118 176); /* Emerald teal #159A80 */
+  --safe-foreground: oklch(1 0 0);
+  --fresh: oklch(0.75 0.145 159); /* Fresh green #43C88B */
+  --fresh-foreground: oklch(0.2 0.045 170);
+  --mint: oklch(0.95 0.032 166); /* Soft mint #DDF4EB */
+  --mint-foreground: oklch(0.28 0.068 247);
+  --caution: oklch(0.69 0.16 68); /* Accessible amber */
+  --caution-foreground: oklch(0.2 0.04 60);
+  --risk: oklch(0.56 0.21 25); /* Emergency red */
+  --risk-foreground: oklch(1 0 0);
+  --police: oklch(0.57 0.146 250); /* Urban blue #2878C8 */
+  --surface: oklch(1 0 0);
+  --surface-subtle: oklch(0.977 0.008 242);
+  --surface-border: oklch(0.87 0.018 244);
+  --chart-1: oklch(0.61 0.118 176);
+  --chart-2: oklch(0.57 0.146 250);
+  --chart-3: oklch(0.75 0.145 159);
+  --chart-4: oklch(0.69 0.16 68);
+  --chart-5: oklch(0.56 0.21 25);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.24 0.052 248);
+  --sidebar-primary: oklch(0.61 0.118 176);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.032 166);
+  --sidebar-accent-foreground: oklch(0.28 0.068 247);
+  --sidebar-border: oklch(0.88 0.016 244);
+  --sidebar-ring: oklch(0.57 0.146 250 / 45%);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Dark mode — Dark navy #0C1F32, Deep ocean blue #123B60 surfaces */
+  --background: oklch(0.22 0.048 248);
+  --foreground: oklch(0.96 0.008 242);
+  --card: oklch(0.27 0.058 248);
+  --card-foreground: oklch(0.96 0.008 242);
+  --popover: oklch(0.27 0.058 248);
+  --popover-foreground: oklch(0.96 0.008 242);
+  --primary: oklch(0.66 0.125 174);
+  --primary-foreground: oklch(0.16 0.035 185);
+  --secondary: oklch(0.32 0.068 248);
+  --secondary-foreground: oklch(0.95 0.008 242);
+  --muted: oklch(0.3 0.06 248);
+  --muted-foreground: oklch(0.75 0.028 244);
+  --accent: oklch(0.33 0.062 182);
+  --accent-foreground: oklch(0.95 0.02 168);
+  --destructive: oklch(0.64 0.2 24);
+  --destructive-foreground: oklch(0.99 0.005 20);
+  --border: oklch(0.42 0.058 247 / 55%);
+  --input: oklch(0.42 0.058 247 / 65%);
+  --ring: oklch(0.66 0.125 174 / 55%);
+  --ocean: oklch(0.88 0.03 242);
+  --ocean-foreground: oklch(0.22 0.048 248);
+  --urban: oklch(0.68 0.14 248);
+  --urban-foreground: oklch(0.18 0.04 248);
+  --safe: oklch(0.66 0.125 174);
+  --safe-foreground: oklch(0.16 0.035 185);
+  --fresh: oklch(0.76 0.145 159);
+  --fresh-foreground: oklch(0.18 0.04 168);
+  --mint: oklch(0.29 0.055 182);
+  --mint-foreground: oklch(0.92 0.03 166);
+  --caution: oklch(0.78 0.155 72);
+  --caution-foreground: oklch(0.2 0.04 60);
+  --risk: oklch(0.66 0.2 24);
+  --risk-foreground: oklch(0.99 0.005 20);
+  --police: oklch(0.68 0.14 248);
+  --surface: oklch(0.26 0.055 248);
+  --surface-subtle: oklch(0.22 0.048 248);
+  --surface-border: oklch(0.42 0.058 247 / 55%);
+  --chart-1: oklch(0.66 0.125 174);
+  --chart-2: oklch(0.68 0.14 248);
+  --chart-3: oklch(0.76 0.145 159);
+  --chart-4: oklch(0.78 0.155 72);
+  --chart-5: oklch(0.66 0.2 24);
+  --sidebar: oklch(0.26 0.055 248);
+  --sidebar-foreground: oklch(0.96 0.008 242);
+  --sidebar-primary: oklch(0.66 0.125 174);
+  --sidebar-primary-foreground: oklch(0.16 0.035 185);
+  --sidebar-accent: oklch(0.32 0.068 248);
+  --sidebar-accent-foreground: oklch(0.96 0.008 242);
+  --sidebar-border: oklch(0.42 0.058 247 / 55%);
+  --sidebar-ring: oklch(0.66 0.125 174 / 55%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 4px 16px -2px oklch(0.22 0.048 248 / 12%), 0 1px 3px oklch(0.22 0.048 248 / 8%);
+}
+
+.surface-elevated {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 10px 28px -6px oklch(0.22 0.048 248 / 18%), 0 2px 6px oklch(0.22 0.048 248 / 10%);
+}
+
+.dark .surface-card {
+  box-shadow: 0 6px 20px -4px oklch(0.08 0.03 250 / 50%);
+}
+
+.dark .surface-elevated {
+  box-shadow: 0 12px 32px -6px oklch(0.06 0.03 250 / 65%);
+}
+
+@keyframes haven-ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.animate-haven-ripple {
+  animation: haven-ripple 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.maplibregl-ctrl-attrib {
+  background: var(--surface) !important;
+  color: var(--muted-foreground) !important;
+  font-size: 10px !important;
+  border-radius: 8px 0 0 0 !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--urban) !important;
+}
+.maplibregl-popup {
+  z-index: 35;
+}
+.maplibregl-popup-content {
+  background: var(--surface) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--surface-border) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 8px 24px -4px oklch(0.22 0.048 248 / 22%) !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: var(--surface) !important;
+  border-bottom-color: var(--surface) !important;
+}
