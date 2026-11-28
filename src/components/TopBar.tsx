@@ -6,6 +6,7 @@ import {
   Layers,
   Moon,
   Play,
+  Square,
   Search,
   ShieldCheck,
   SlidersHorizontal,
@@ -43,6 +44,7 @@ interface TopBarProps {
   onSelectLeaveNow: () => void;
   onSelectCustomTime: (offsetMin: number) => void;
   onStartDemo: () => void;
+  onStopDemo: () => void;
   demoActive?: boolean;
 }
 
@@ -65,6 +67,7 @@ export function TopBar({
   onSelectLeaveNow,
   onSelectCustomTime,
   onStartDemo,
+  onStopDemo,
   demoActive = false,
 }: TopBarProps) {
   const [query, setQuery] = useState("");
@@ -170,17 +173,15 @@ export function TopBar({
         </div>
 
         <div className="flex items-center gap-1 sm:gap-1.5">
-          {!demoActive && (
-            <button
-              type="button"
-              onClick={onStartDemo}
-              aria-label="Play demo"
-              title="Play demo"
-              className="surface-elevated flex h-11 w-9 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
-            >
-              <Play className="h-4 w-4" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={demoActive ? onStopDemo : onStartDemo}
+            aria-label={demoActive ? "Stop demo" : "Play demo"}
+            title={demoActive ? "Stop demo" : "Play demo"}
+            className="surface-elevated flex h-11 w-9 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
+          >
+            {demoActive ? <Square className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4" />}
+          </button>
           <button
             type="button"
             onClick={onOpenLayers}
@@ -227,7 +228,10 @@ export function TopBar({
             }`}
           >
             <Clock className="h-3.5 w-3.5 shrink-0" />
-            <span>{timeMode === "now" ? "Leave now" : `Depart ${formatTime24(selectedDate)}`}</span>
+            {/* Fixed width + tabular digits so the chips beside it don't shift as the time ticks */}
+            <span className="min-w-[4.5rem] text-left tabular-nums">
+              {timeMode === "now" ? "Leave now" : `Depart ${formatTime24(selectedDate)}`}
+            </span>
             <ChevronDown className="h-3 w-3 shrink-0 opacity-80" />
           </button>
 

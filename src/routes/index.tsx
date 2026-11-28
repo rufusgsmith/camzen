@@ -494,6 +494,7 @@ function SafeStrideApp() {
           setTimeMode("custom");
         }}
         onStartDemo={demo.start}
+        onStopDemo={demo.exit}
         demoActive={demo.active}
       />
 
