@@ -88,21 +88,21 @@ export function ComparisonSheet({
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className={`flex w-full items-center justify-between gap-3 bg-mint/75 px-4 py-3 text-left transition-all hover:bg-mint ${
+        className={`flex w-full items-center justify-between gap-3 bg-mint/75 px-4 py-3 text-left max-sm:px-3 max-sm:py-2 transition-all hover:bg-mint ${
           demoHighlightHeadline ? "ring-2 ring-inset ring-safe/80 bg-mint" : ""
         }`}
       >
         <div className="min-w-0">
-          <p className="text-[11px] font-bold tracking-wider text-safe uppercase">
+          <p className="text-[11px] font-bold tracking-wider text-safe uppercase max-sm:text-[9px]">
             {reassessment?.switched
               ? "Route reassessed from community report"
               : "What the fast route doesn't tell you"}
           </p>
-          <h2 className="font-display mt-0.5 text-base font-bold leading-snug text-ocean sm:text-lg">
+          <h2 className="font-display mt-0.5 text-base font-bold leading-snug text-ocean max-sm:text-[13px] sm:text-lg">
             {headline}
           </h2>
         </div>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-ocean shadow-xs">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface max-sm:h-6 max-sm:w-6 text-ocean shadow-xs">
           {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
         </span>
       </button>
@@ -129,7 +129,7 @@ export function ComparisonSheet({
             transition={{ duration: 0.22 }}
             className="overflow-hidden"
           >
-            <div className="max-h-[38vh] overflow-y-auto px-4 pt-3 pb-3.5 sm:max-h-[42vh]">
+            <div className="max-h-[38vh] overflow-y-auto max-sm:max-h-[30vh] px-4 pt-3 pb-3.5 sm:max-h-[42vh]">
               {/* Comparison table */}
               <div className="overflow-hidden rounded-2xl border border-border bg-surface-subtle">
                 <div className="grid grid-cols-[1.2fr_0.85fr_0.95fr] border-b border-border px-3 py-2 text-[11px] font-semibold uppercase tracking-wide">

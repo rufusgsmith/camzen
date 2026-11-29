@@ -45,7 +45,7 @@ export function HavenGuidanceBar({
       <motion.div
         initial={{ opacity: 0, y: 14, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="surface-elevated rounded-2xl border-safe/40 p-3.5"
+        className="surface-elevated rounded-2xl border-safe/40 p-3.5 max-sm:p-2.5"
       >
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ export function HavenGuidanceBar({
           </button>
         </div>
 
-        <p className="font-display mt-2 text-base font-bold leading-snug text-ocean sm:text-lg">
+        <p className="font-display mt-2 text-base font-bold leading-snug text-ocean max-sm:mt-1 max-sm:text-sm sm:text-lg">
           {guidance.streetSummary} — well lit, {guidance.lightsAhead} street lights ahead
         </p>
 
@@ -88,7 +88,7 @@ export function HavenGuidanceBar({
               type="button"
               onClick={onShareLive}
               aria-label="Live share location to trusted contact"
-              className={`flex h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-colors ${
+              className={`flex h-11 items-center gap-1.5 rounded-xl px-3 max-sm:h-9 text-xs font-bold transition-colors ${
                 sharedCount > 0
                   ? "bg-mint text-safe border border-safe/40"
                   : "bg-urban text-urban-foreground hover:bg-urban/90"
@@ -100,7 +100,7 @@ export function HavenGuidanceBar({
             {guidance.contactNumber && (
               <a
                 href={`tel:${guidance.contactNumber.replace(/\s+/g, "")}`}
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-safe text-safe-foreground transition-colors hover:bg-safe/90"
+                className="flex h-11 w-11 max-sm:h-9 max-sm:w-9 items-center justify-center rounded-xl bg-safe text-safe-foreground transition-colors hover:bg-safe/90"
                 aria-label={`Call ${guidance.targetName}`}
               >
                 <Phone className="h-4 w-4" />
@@ -113,11 +113,11 @@ export function HavenGuidanceBar({
   }
 
   return (
-    <div className="flex items-stretch gap-2">
+    <div className="flex items-stretch gap-2 max-sm:gap-1.5">
       <button
         type="button"
         onClick={onGuideToHaven}
-        className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-safe px-3.5 py-3 text-sm font-bold text-safe-foreground shadow-sm transition-colors hover:bg-safe/90 active:scale-[0.99]"
+        className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-safe px-3.5 py-3 max-sm:rounded-xl max-sm:px-2.5 max-sm:py-2 max-sm:text-xs whitespace-nowrap text-sm font-bold text-safe-foreground shadow-sm transition-colors hover:bg-safe/90 active:scale-[0.99]"
       >
         <Navigation className="h-4 w-4 shrink-0" />
         <span className="hidden sm:inline">Guide to OPEN Safe Haven</span>
@@ -128,7 +128,7 @@ export function HavenGuidanceBar({
         type="button"
         onClick={onShareLive}
         aria-label="Live share location to trusted contact"
-        className={`surface-card flex shrink-0 items-center justify-center gap-1.5 rounded-2xl px-3.5 py-3 text-xs font-bold transition-colors active:scale-[0.99] ${
+        className={`surface-card flex shrink-0 items-center justify-center gap-1.5 rounded-2xl px-3.5 py-3 max-sm:rounded-xl max-sm:px-2.5 max-sm:py-2 text-xs font-bold transition-colors active:scale-[0.99] ${
           sharedCount > 0
             ? "border-safe/50 bg-mint text-safe"
             : "border-urban/45 text-urban hover:bg-urban/10"
@@ -149,7 +149,7 @@ export function HavenGuidanceBar({
         type="button"
         data-demo-target="feel-followed"
         onClick={onFeelFollowed}
-        className={`surface-card flex shrink-0 items-center justify-center gap-1.5 rounded-2xl border-risk/45 px-3.5 py-3 text-xs font-bold transition-all active:scale-[0.99] ${
+        className={`surface-card flex shrink-0 items-center justify-center gap-1.5 rounded-2xl border-risk/45 px-3.5 py-3 max-sm:rounded-xl max-sm:px-2.5 max-sm:py-2 text-xs font-bold transition-all active:scale-[0.99] ${
           demoPulseFollowed
             ? "scale-[1.04] border-risk bg-risk text-risk-foreground"
             : "text-risk hover:bg-risk/10"

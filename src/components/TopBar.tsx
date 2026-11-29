@@ -105,13 +105,13 @@ export function TopBar({
 
   return (
     <header
-      className={`pointer-events-none fixed inset-x-0 top-0 z-40 flex flex-col gap-2 px-3 sm:px-5 ${
+      className={`pointer-events-none fixed inset-x-0 top-0 z-40 flex flex-col gap-2 max-sm:gap-1.5 px-3 sm:px-5 ${
         demoActive ? "pt-14" : "pt-3 sm:pt-4"
       }`}
     >
       <div className="pointer-events-auto mx-auto flex w-full max-w-2xl items-center gap-2">
-        <div className="surface-elevated relative flex min-w-0 flex-1 items-center gap-2 rounded-2xl px-2.5 py-2 sm:gap-2.5 sm:px-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-safe text-safe-foreground">
+        <div className="surface-elevated relative flex min-w-0 flex-1 items-center gap-2 rounded-2xl px-2.5 py-2 max-sm:py-1.5 sm:gap-2.5 sm:px-3">
+          <div className="flex h-8 w-8 max-sm:h-7 max-sm:w-7 shrink-0 items-center justify-center rounded-xl bg-safe text-safe-foreground">
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
@@ -178,7 +178,7 @@ export function TopBar({
             onClick={demoActive ? onStopDemo : onStartDemo}
             aria-label={demoActive ? "Stop demo" : "Play demo"}
             title={demoActive ? "Stop demo" : "Play demo"}
-            className="surface-elevated flex h-11 w-9 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
+            className="surface-elevated flex h-11 w-9 max-sm:h-9 max-sm:w-8 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
           >
             {demoActive ? <Square className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4" />}
           </button>
@@ -187,7 +187,7 @@ export function TopBar({
             onClick={onOpenLayers}
             aria-label="Map layers"
             title="Map layers"
-            className="surface-elevated flex h-11 w-9 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
+            className="surface-elevated flex h-11 w-9 max-sm:h-9 max-sm:w-8 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
           >
             <Layers className="h-4 w-4" />
           </button>
@@ -196,7 +196,7 @@ export function TopBar({
             onClick={onOpenProfile}
             aria-label="Safety profile"
             title="Safety profile"
-            className="surface-elevated flex h-11 w-9 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
+            className="surface-elevated flex h-11 w-9 max-sm:h-9 max-sm:w-8 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
           >
             <SlidersHorizontal className="h-4 w-4" />
           </button>
@@ -205,7 +205,7 @@ export function TopBar({
             onClick={onToggleTheme}
             aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
             title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-            className="surface-elevated flex h-11 w-9 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
+            className="surface-elevated flex h-11 w-9 max-sm:h-9 max-sm:w-8 items-center justify-center rounded-xl text-ocean transition-colors hover:border-urban hover:text-urban sm:w-10"
           >
             {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
@@ -221,7 +221,7 @@ export function TopBar({
             onClick={() => setTimingOpen((v) => !v)}
             aria-expanded={timingOpen}
             aria-label="Choose departure timing"
-            className={`flex w-[9rem] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+            className={`flex w-[9rem] items-center gap-1.5 rounded-full px-3 py-1.5 max-sm:py-1 text-[11px] font-semibold transition-colors ${
               timeMode === "custom"
                 ? "bg-urban text-urban-foreground shadow-sm"
                 : "surface-card text-ocean hover:border-urban hover:text-urban"
@@ -347,7 +347,7 @@ export function TopBar({
                 type="button"
               data-demo-target={`journey-${j.id}`}
                 onClick={() => onSelectJourney(j.id)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                className={`shrink-0 rounded-full px-3 py-1.5 max-sm:py-1 text-[11px] font-semibold transition-colors ${
                   active
                     ? "bg-safe text-safe-foreground shadow-sm"
                     : "surface-card text-ocean hover:border-urban hover:text-urban"

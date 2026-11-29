@@ -114,7 +114,7 @@ export function RouteLegend() {
         aria-expanded={expanded}
         aria-label="Route legend"
         title="Route legend"
-        className={`surface-elevated flex h-11 w-9 items-center justify-center rounded-xl transition-colors sm:w-10 ${
+        className={`surface-elevated flex h-11 w-9 max-sm:h-9 max-sm:w-8 items-center justify-center rounded-xl transition-colors sm:w-10 ${
           expanded
             ? "border-safe bg-mint text-safe"
             : "text-ocean hover:border-urban hover:text-urban"

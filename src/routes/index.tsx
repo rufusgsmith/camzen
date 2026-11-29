@@ -498,39 +498,39 @@ function SafeStrideApp() {
         demoActive={demo.active}
       />
 
-      {/* Compact floating map action pills (Waze / Google Maps inspired) */}
-      {!reportSheetOpen && !demo.active && (
-        <div className="pointer-events-none fixed right-3 bottom-44 z-30 flex flex-col items-end gap-2 sm:right-5 sm:bottom-48">
-          <button
-            type="button"
-            onClick={() => openReportSheet()}
-            aria-label="Report a street issue"
-            className="surface-elevated pointer-events-auto flex items-center gap-1.5 rounded-full border-caution/45 bg-surface px-3.5 py-2.5 text-xs font-bold text-ocean shadow-md transition-colors hover:border-caution hover:bg-mint/60"
-          >
-            <AlertTriangle className="h-4 w-4 text-caution" />
-            <span>Report an issue</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setFeedbackPreset(null);
-              setFeedbackSheetOpen(true);
-            }}
-            aria-label="Finish journey"
-            className="surface-elevated pointer-events-auto flex items-center gap-1.5 rounded-full border-safe/35 bg-surface px-3 py-2 text-xs font-semibold text-safe shadow-md transition-colors hover:bg-mint/60"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            <span>Finish journey</span>
-          </button>
-        </div>
-      )}
-
       {/* Bottom floating controls stack */}
       <div
-        className={`pointer-events-none fixed inset-x-0 z-30 flex flex-col gap-2 px-0 sm:px-5 ${
+        className={`pointer-events-none fixed inset-x-0 z-30 flex flex-col gap-2 px-0 max-sm:gap-1.5 sm:px-5 ${
           demo.active ? "bottom-20 sm:bottom-24" : "bottom-0 sm:pb-4"
         }`}
       >
+        {/* Compact floating map action pills (Waze / Google Maps inspired) */}
+        {!reportSheetOpen && !demo.active && (
+          <div className="pointer-events-none flex flex-col items-end gap-2 max-sm:flex-row max-sm:self-end max-sm:px-3 sm:fixed sm:right-5 sm:bottom-48 sm:z-30">
+            <button
+              type="button"
+              onClick={() => openReportSheet()}
+              aria-label="Report a street issue"
+              className="surface-elevated pointer-events-auto flex items-center gap-1.5 rounded-full border-caution/45 bg-surface px-3.5 py-2.5 text-xs font-bold text-ocean max-sm:p-2 shadow-md transition-colors hover:border-caution hover:bg-mint/60"
+            >
+              <AlertTriangle className="h-4 w-4 text-caution" />
+              <span className="max-sm:hidden">Report an issue</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setFeedbackPreset(null);
+                setFeedbackSheetOpen(true);
+              }}
+              aria-label="Finish journey"
+              className="surface-elevated pointer-events-auto flex items-center gap-1.5 rounded-full border-safe/35 bg-surface px-3 py-2 text-xs font-semibold text-safe max-sm:p-2 shadow-md transition-colors hover:bg-mint/60"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 max-sm:h-4 max-sm:w-4" />
+              <span className="max-sm:hidden">Finish journey</span>
+            </button>
+          </div>
+        )}
+
         {selectedReport && !reportSheetOpen && (
           <div className="pointer-events-auto mx-auto flex w-full max-w-xl justify-center px-3 sm:px-0">
             <CommunityMarkerCard
