@@ -501,7 +501,7 @@ function SafeStrideApp() {
       {/* Bottom floating controls stack */}
       <div
         className={`pointer-events-none fixed inset-x-0 z-30 flex flex-col gap-2 px-0 max-sm:gap-1.5 sm:px-5 ${
-          demo.active ? "bottom-20 sm:bottom-24" : "bottom-0 sm:pb-4"
+          demo.active ? "bottom-0 sm:bottom-24" : "bottom-0 sm:pb-4"
         }`}
       >
         {/* Compact floating map action pills (Waze / Google Maps inspired) */}

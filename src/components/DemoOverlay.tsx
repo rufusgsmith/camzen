@@ -194,7 +194,7 @@ export function DemoOverlay({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -12 }}
             transition={{ duration: 0.3 }}
-            className="surface-elevated pointer-events-none fixed left-3 top-36 z-[60] w-[calc(100%-24px)] max-w-[17rem] rounded-2xl border-risk/45 px-3.5 py-3 sm:left-5"
+            className="surface-elevated max-sm:hidden pointer-events-none fixed left-3 top-36 z-[60] w-[calc(100%-24px)] max-w-[17rem] rounded-2xl border-risk/45 px-3.5 py-3 sm:left-5"
           >
             <div className="mb-2 text-xs font-bold text-ocean">Avoided on your route</div>
             <ul className="space-y-2">
@@ -221,7 +221,7 @@ export function DemoOverlay({
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="surface-elevated pointer-events-none fixed left-1/2 top-36 z-[60] flex w-[calc(100%-24px)] max-w-xs -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border-safe/45 px-4 py-2.5"
+            className="surface-elevated max-sm:hidden pointer-events-none fixed left-1/2 top-36 z-[60] flex w-[calc(100%-24px)] max-w-xs -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border-safe/45 px-4 py-2.5"
           >
             <div className="flex items-center gap-2 text-xs font-bold text-safe">
               <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -241,7 +241,7 @@ export function DemoOverlay({
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
-            className="surface-elevated pointer-events-none fixed left-1/2 top-1/2 z-[62] w-[calc(100%-24px)] max-w-xs -translate-x-1/2 -translate-y-1/2 rounded-2xl border-safe/50 p-4"
+            className="surface-elevated max-sm:hidden pointer-events-none fixed left-1/2 top-1/2 z-[62] w-[calc(100%-24px)] max-w-xs -translate-x-1/2 -translate-y-1/2 rounded-2xl border-safe/50 p-4"
           >
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 shrink-0 text-safe" />
