@@ -248,7 +248,7 @@ export function ReportIssueSheet({
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div>
                 <label htmlFor="issue-cat" className="mb-1 block text-[11px] font-semibold text-ocean">
-                  Category (optional — AI detects)
+                  Category (optional — auto-detected)
                 </label>
                 <select
                   id="issue-cat"
@@ -256,7 +256,7 @@ export function ReportIssueSheet({
                   onChange={(e) => setSelectedCategory(e.target.value as ReportCategory | "")}
                   className="w-full rounded-xl border border-border bg-surface-subtle px-2.5 py-2 text-xs text-foreground focus:border-urban focus:outline-none"
                 >
-                  <option value="">Let AI categorise automatically</option>
+                  <option value="">Detect automatically</option>
                   {REPORT_GROUPS.map((g) => (
                     <optgroup key={g.id} label={g.label}>
                       {REPORT_CATEGORIES.filter((c) => c.group === g.id).map((c) => (
@@ -306,12 +306,12 @@ export function ReportIssueSheet({
               {interpreting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Interpreting with AI...
+                  Preparing report...
                 </>
               ) : (
                 <>
                   <Sparkles className="h-4 w-4" />
-                  Review AI interpretation
+                  Review report
                 </>
               )}
             </button>
